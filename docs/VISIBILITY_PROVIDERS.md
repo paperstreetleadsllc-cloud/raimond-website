@@ -1,6 +1,6 @@
 # Observed AI visibility: provider options and cost
 
-Status: research for Drew's approval, 2026-11-16. No provider is connected and no paid call has been made. Prices were read from public pages on this date and change often; re-check before committing spend.
+Status: 2026-11-27. OpenAI is built and tested against fakes (`npm run visibility -- pilots/<client>.json`). No paid call has been made yet. Every run has a hard `--max-calls` ceiling (default 20). Prices were read from public pages on this date and change often; re-check before committing spend.
 
 ## What "measuring visibility" means here
 

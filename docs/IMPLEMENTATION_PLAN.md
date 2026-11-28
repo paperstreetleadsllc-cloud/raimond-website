@@ -56,8 +56,9 @@ It is preserved under `legacy/aeo-prototype` for reference (the Stripe routes ar
 
 ### Phase 3: observed AI visibility
 - [ ] Research each provider's official API and access terms
-- [ ] Provider adapter interface and observation storage
-- [ ] First genuinely supported observation source
+- [ ] Provider adapter interface and observation storage (database storage still to do; CLI runs save to `.data/visibility/`)
+- [x] First genuinely supported observation source: OpenAI Responses API with web search (`src/lib/visibility/providers/openai.ts`), hard call cap per run, competitor tally, Markdown report (`npm run visibility`)
+- [ ] First paid run: Treasure Island pilot (`pilots/treasure-island.json`), awaiting Drew's OpenAI key
 - [x] Observation record and provider adapter interface (`src/lib/visibility/types.ts`)
 - [x] Mention, recommendation, citation, and competitor detection (`src/lib/visibility/detect.ts`), tested; not yet connected to any provider
 - [ ] Evidence display with sample size and dates

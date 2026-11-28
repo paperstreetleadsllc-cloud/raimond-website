@@ -10,7 +10,7 @@ A visitor enters a business website and gets an evidence-backed **AI Readiness S
 |---|---|---|
 | 1 | Project discovery | Done |
 | 2 | Public audit: homepage, crawler, scoring, results, lead capture, abuse protection | Built; awaiting first real-site run on a deployed preview |
-| 3 | Observed AI visibility (provider integrations) | Not started. Every platform shows "Not currently measured" |
+| 3 | Observed AI visibility (provider integrations) | OpenAI adapter and CLI baseline report built; awaiting first paid run. Not yet shown in the web app |
 | 4-9 | Accounts, billing, agents, recurring work, acquisition, production hardening | Not started |
 
 See [docs/IMPLEMENTATION_PLAN.md](docs/IMPLEMENTATION_PLAN.md) for the checklist.
@@ -22,6 +22,7 @@ npm install
 npm run dev            # http://localhost:3000
 npm test               # unit and integration tests, no network needed
 npm run audit:site -- https://some-business.com   # run the engine from the terminal
+npm run visibility -- pilots/treasure-island.json  # ask ChatGPT (API) a client's customer questions; needs OPENAI_API_KEY
 ```
 
 With no Supabase variables set, local audits are stored as files under `.data/`. Copy `.env.example` to `.env.local` to use a real database.

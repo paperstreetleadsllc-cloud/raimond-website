@@ -7,6 +7,7 @@ const DIRECTORIES = [
   "instagram.com", "linkedin.com", "youtube.com", "reddit.com", "nextdoor.com", "houzz.com", "tripadvisor.com",
   "yellowpages.com", "mapquest.com", "wikipedia.org", "x.com", "twitter.com", "tiktok.com", "expertise.com",
   "forbes.com", "bobvila.com", "thisoldhouse.com", "porch.com", "buildzoom.com", "homeguide.com", "gaf.com",
+  "uship.com", "transportreviews.com", "centraldispatch.com", "consumeraffairs.com", "trustpilot.com", "bing.com",
 ];
 
 const LEGAL_SUFFIX = /[,.]?\s+(llc|l\.l\.c\.|inc|inc\.|incorporated|co|co\.|corp|corp\.|corporation|company|ltd|ltd\.|pllc|pc|p\.c\.)\.?$/i;
@@ -53,7 +54,7 @@ const PROVIDER_SEEKING: PromptIntent[] = ["local", "urgent", "comparison"];
 /**
  * Analyzes one recorded answer.
  *
- * - mentioned: the business name (legal suffixes ignored) or its domain appears in the answer text.
+ * - mentioned: the business name or a known alias (legal suffixes ignored) or its domain appears in the answer text.
  * - cited: at least one cited source URL is on the business's own domain.
  * - recommended: narrow on purpose. The question asked for a provider, and the
  *   business is presented as one of the answer's named options (a list item or
@@ -61,16 +62,22 @@ const PROVIDER_SEEKING: PromptIntent[] = ["local", "urgent", "comparison"];
  */
 export function analyzeObservation(
   obs: Pick<RawObservation, "answerText" | "citations" | "intent">,
-  business: { name: string | null; siteUrl: string },
+  business: { name: string | null; siteUrl: string; aliases?: string[] },
 ): ObservationAnalysis {
   const site = hostOf(business.siteUrl) ?? "";
-  const name = business.name ? normalizeBusinessName(business.name) : "";
+  const names = [business.name, ...(business.aliases ?? [])]
+    .filter((n): n is string => Boolean(n))
+    .map(normalizeBusinessName)
+    .filter((n) => n.length >= 3);
   const text = ` ${squash(obs.answerText)} `;
-  const nameHit = name.length >= 3 && text.includes(` ${name} `);
+  const nameHit = names.some((n) => text.includes(` ${n} `));
   const domainHit = site.length > 0 && obs.answerText.toLowerCase().includes(site);
 
   const options = [...new Set(namedOptions(obs.answerText))];
-  const isUs = (option: string) => name.length >= 3 && normalizeBusinessName(option).includes(name);
+  const isUs = (option: string) => {
+    const o = normalizeBusinessName(option);
+    return names.some((n) => o.includes(n));
+  };
   const presentedAsOption = options.some(isUs);
 
   const citedHosts = obs.citations.map((u) => ({ url: u, host: hostOf(u) })).filter((c): c is { url: string; host: string } => c.host !== null);
