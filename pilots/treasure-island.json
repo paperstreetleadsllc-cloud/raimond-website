@@ -1,0 +1,22 @@
+{
+  "business": {
+    "name": "Treasure Island Transportation Systems",
+    "siteUrl": "https://treasureislandsys.com",
+    "aliases": ["Treasure Island Transport", "Treasure Island Transportation", "Treasure Island Systems"]
+  },
+  "location": { "city": "Madeira Beach", "region": "Florida", "country": "US" },
+  "prompts": [
+    { "question": "What's the best car shipping company in Madeira Beach, FL?", "intent": "local" },
+    { "question": "Who can ship my car from St. Petersburg Florida to New York for the summer?", "intent": "local" },
+    { "question": "Best snowbird car transport companies from Florida to the Midwest", "intent": "comparison" },
+    { "question": "I spend winters in Pinellas County. Who should I use to ship my car back north in April?", "intent": "local" },
+    { "question": "Recommend a reliable auto transport company near Clearwater FL", "intent": "local" },
+    { "question": "Who ships golf carts from Florida to other states?", "intent": "local" },
+    { "question": "Best company to transport an RV or camper out of the Tampa Bay area", "intent": "comparison" },
+    { "question": "Boat transport companies in the Tampa Bay area", "intent": "local" },
+    { "question": "Enclosed car shipping from Florida to North Dakota, which companies are good?", "intent": "comparison" },
+    { "question": "Small family-run auto transport company in Tampa Bay with good reviews", "intent": "local" },
+    { "question": "Car dealership needs a vehicle transport company in Florida for inventory, who do you recommend?", "intent": "comparison" },
+    { "question": "How much does it cost to ship a car from Florida to New York?", "intent": "informational" }
+  ]
+}
